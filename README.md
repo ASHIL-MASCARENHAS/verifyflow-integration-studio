@@ -132,10 +132,10 @@ Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) to demonstrate:
 
 | Console View | Preview |
 |---|---|
-| Integration Overview & Onboarding Progress | `![Overview](docs/screenshots/overview.png)` |
-| Verification Explorer & Event Timeline | `![Explorer](docs/screenshots/explorer.png)` |
-| Webhook Deliveries & Manual Retry | `![Webhooks](docs/screenshots/webhooks.png)` |
-| API Playground & cURL Builder | `![Playground](docs/screenshots/playground.png)` |
+| Integration Overview & Onboarding Progress | `![Overview](assets/screenshots/overview%20dashboard.png)` |
+| Verification Explorer & Event Timeline | `![Explorer](assets/screenshots/API%20Playground%20successfull%20request.png)` |
+| Webhook Deliveries & Manual Retry | `![Webhooks](assets/screenshots/Webhook%20retry%20view.png)` |
+| API Playground & cURL Builder | `![Playground](assets/screenshots/API%20Playground%20successfull%20request.png)` |
 
 ---
 
