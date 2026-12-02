@@ -131,10 +131,10 @@ Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) to demonstrate:
 ## Screenshots
 
 ### Integration Overview
-![VerifyFlow integration overview dashboard](assets/screenshots/overview-dashboard.png)
+![VerifyFlow integration overview dashboard](assets/screenshots/overview_dashboard.png)
 
 ### Verification Explorer
-![Verification explorer with event timeline](assets/screenshots/overview_dashboard.png)
+![Verification explorer with event timeline](assets/screenshots/verification_explorer.png)
 
 ### API Playground
 ![Successful API Playground verification request](assets/screenshots/API_Playground_successfull_request.png)
