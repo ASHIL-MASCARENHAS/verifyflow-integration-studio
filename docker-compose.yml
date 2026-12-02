@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-verifyflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-verifyflow}
+      POSTGRES_DB: ${POSTGRES_DB:-verifyflow}
+    ports:
+      - "5432:5432"
+    volumes:
+      - verifyflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-verifyflow} -d ${POSTGRES_DB:-verifyflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  webhook-receiver:
+    build:
+      context: .
+      dockerfile: webhook_receiver/Dockerfile
+    environment:
+      WEBHOOK_SIGNING_SECRET: ${WEBHOOK_SIGNING_SECRET:-demo_webhook_secret_change_me}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-verifyflow}:${POSTGRES_PASSWORD:-verifyflow}@postgres:5432/${POSTGRES_DB:-verifyflow}
+      WEBHOOK_RECEIVER_URL: http://webhook-receiver:8001
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      webhook-receiver:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+        VITE_RECEIVER_URL: http://localhost:8001
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  verifyflow_pgdata:
