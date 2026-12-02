@@ -128,14 +128,22 @@ Follow [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) to demonstrate:
 
 ---
 
-## Screenshots (Placeholders)
+## Screenshots
 
-| Console View | Preview |
-|---|---|
-| Integration Overview & Onboarding Progress | `![Overview](assets/screenshots/overview%20dashboard.png)` |
-| Verification Explorer & Event Timeline | `![Explorer](assets/screenshots/API%20Playground%20successfull%20request.png)` |
-| Webhook Deliveries & Manual Retry | `![Webhooks](assets/screenshots/Webhook%20retry%20view.png)` |
-| API Playground & cURL Builder | `![Playground](assets/screenshots/API%20Playground%20successfull%20request.png)` |
+### Integration Overview
+![VerifyFlow integration overview dashboard](assets/screenshots/overview-dashboard.png)
+
+### Verification Explorer
+![Verification explorer with event timeline](assets/screenshots/overview_dashboard.png)
+
+### API Playground
+![Successful API Playground verification request](assets/screenshots/API_Playground_successfull_request.png)
+
+### Idempotency Conflict Handling
+![Idempotency conflict response](assets/screenshots/Idempotency_Replay.png)
+
+### Webhook Failure and Manual Recovery
+![Webhook retry and manual recovery](assets/screenshots/Webhook_retry_view.png)
 
 ---
 
